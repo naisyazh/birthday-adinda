@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Happy Birthday, Adinda! 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== SCENE 0: INTRO / START SCREEN ===== -->
+  <div class="intro-screen" id="introScreen">
+    <div class="intro-bg"></div>
+
+    <!-- Floating deco -->
+    <div class="intro-deco">
+      <span class="id1">💗</span><span class="id2">🌸</span>
+      <span class="id3">✨</span><span class="id4">💕</span>
+      <span class="id5">⭐</span><span class="id6">🌸</span>
+      <span class="id7">💫</span><span class="id8">💗</span>
+    </div>
+
+    <!-- SVG Nurse illustration on intro -->
+    <div class="intro-nurse-wrap">
+      <svg class="intro-nurse-svg" viewBox="0 0 120 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Hair back -->
+        <ellipse cx="60" cy="58" rx="30" ry="34" fill="#c87040"/>
+        <!-- Head -->
+        <ellipse cx="60" cy="62" rx="27" ry="29" fill="#ffd8a8"/>
+        <!-- Nurse cap -->
+        <rect x="34" y="30" width="52" height="20" rx="8" fill="white" stroke="#ffb3c6" stroke-width="2"/>
+        <rect x="52" y="33" width="16" height="14" rx="2" fill="#ff6b8b" opacity="0.9"/>
+        <rect x="58" y="30" width="4" height="20" rx="2" fill="#ff6b8b"/>
+        <!-- Hair sides -->
+        <ellipse cx="34" cy="72" rx="8" ry="14" fill="#c87040"/>
+        <ellipse cx="86" cy="72" rx="8" ry="14" fill="#c87040"/>
+        <!-- Hair bottom -->
+        <ellipse cx="60" cy="90" rx="22" ry="8" fill="#c87040"/>
+        <!-- Eyes -->
+        <ellipse cx="50" cy="62" rx="6" ry="7" fill="white" stroke="#e8c090" stroke-width="1"/>
+        <ellipse cx="70" cy="62" rx="6" ry="7" fill="white" stroke="#e8c090" stroke-width="1"/>
+        <ellipse cx="51" cy="63" rx="4" ry="4.5" fill="#3a2010"/>
+        <ellipse cx="71" cy="63" rx="4" ry="4.5" fill="#3a2010"/>
+        <!-- Eye shine -->
+        <circle cx="53" cy="61" r="1.5" fill="white"/>
+        <circle cx="73" cy="61" r="1.5" fill="white"/>
+        <!-- Eyelashes -->
+        <line x1="45" y1="57" x2="43" y2="54" stroke="#3a2010" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="49" y1="56" x2="49" y2="53" stroke="#3a2010" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="53" y1="57" x2="54" y2="54" stroke="#3a2010" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="65" y1="57" x2="64" y2="54" stroke="#3a2010" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="69" y1="56" x2="69" y2="53" stroke="#3a2010" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="73" y1="57" x2="75" y2="54" stroke="#3a2010" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- Blush -->
+        <ellipse cx="43" cy="72" rx="7" ry="5" fill="#ff9eba" opacity="0.45"/>
+        <ellipse cx="77" cy="72" rx="7" ry="5" fill="#ff9eba" opacity="0.45"/>
+        <!-- Smile -->
+        <path d="M 50 78 Q 60 86 70 78" stroke="#c86040" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Nose -->
+        <ellipse cx="60" cy="73" rx="3" ry="2" fill="#e8b888" opacity="0.7"/>
+        <!-- Neck -->
+        <rect x="53" y="88" width="14" height="10" rx="4" fill="#ffd8a8"/>
+        <!-- Uniform body -->
+        <path d="M 25 110 Q 28 96 40 94 L 60 100 L 80 94 Q 92 96 95 110 L 100 170 L 20 170 Z" fill="#f0e8ff" stroke="#c8b6e2" stroke-width="2"/>
+        <!-- Uniform collar -->
+        <path d="M 40 94 L 55 108 L 60 100 L 65 108 L 80 94" fill="white" stroke="#c8b6e2" stroke-width="1.5"/>
+        <!-- Uniform buttons -->
+        <circle cx="60" cy="118" r="3" fill="#c8b6e2"/>
+        <circle cx="60" cy="130" r="3" fill="#c8b6e2"/>
+        <circle cx="60" cy="142" r="3" fill="#c8b6e2"/>
+        <!-- Pocket -->
+        <rect x="30" y="120" width="20" height="16" rx="3" fill="white" stroke="#c8b6e2" stroke-width="1.5"/>
+        <line x1="40" y1="120" x2="40" y2="136" stroke="#ff6b8b" stroke-width="2"/>
+        <line x1="30" y1="128" x2="50" y2="128" stroke="#ff6b8b" stroke-width="2"/>
+        <!-- Stethoscope -->
+        <path d="M 70 110 Q 80 115 82 125 Q 84 135 78 138" stroke="#666" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="78" cy="140" r="5" fill="#888" stroke="#555" stroke-width="1.5"/>
+        <!-- Left arm -->
+        <path d="M 25 110 Q 12 115 10 135 Q 10 148 18 150" stroke="#c8b6e2" stroke-width="2" fill="#f0e8ff"/>
+        <!-- Left hand -->
+        <ellipse cx="17" cy="153" rx="7" ry="5" fill="#ffd8a8" stroke="#e8c090" stroke-width="1"/>
+        <!-- Right arm (wave) -->
+        <path d="M 95 110 Q 108 108 112 95 Q 115 85 108 80" stroke="#c8b6e2" stroke-width="2" fill="#f0e8ff" class="nurse-wave-arm"/>
+        <!-- Right hand -->
+        <ellipse cx="107" cy="77" rx="7" ry="6" fill="#ffd8a8" stroke="#e8c090" stroke-width="1"/>
+        <!-- Skirt -->
+        <path d="M 20 170 Q 22 195 30 200 L 90 200 Q 98 195 100 170 Z" fill="#e8d8ff" stroke="#c8b6e2" stroke-width="1.5"/>
+        <!-- Legs -->
+        <rect x="38" y="198" width="16" height="22" rx="6" fill="#ffd8a8" stroke="#e8c090" stroke-width="1"/>
+        <rect x="66" y="198" width="16" height="22" rx="6" fill="#ffd8a8" stroke="#e8c090" stroke-width="1"/>
+        <!-- Shoes -->
+        <ellipse cx="46" cy="221" rx="11" ry="6" fill="white" stroke="#aaa" stroke-width="1.5"/>
+        <ellipse cx="74" cy="221" rx="11" ry="6" fill="white" stroke="#aaa" stroke-width="1.5"/>
+        <!-- Heart badge -->
+        <path d="M 70 122 Q 73 118 76 122 Q 79 118 82 122 Q 82 128 76 132 Q 70 128 70 122 Z" fill="#ff8fab"/>
+      </svg>
+    </div>
+
+    <!-- Intro text -->
+    <div class="intro-text">
+      <div class="intro-badge">🩺 Special Delivery 🩺</div>
+      <h1 class="intro-title">A Surprise is<br>Waiting for You!</h1>
+      <p class="intro-sub">Tap the button below to unlock<br>a special birthday surprise 💗</p>
+    </div>
+
+    <!-- START button -->
+    <button class="start-btn" id="startBtn">
+      <span class="start-btn-text">START THE SURPRISE</span>
+      <span class="start-btn-emoji">🎉</span>
+      <div class="start-pulse"></div>
+      <div class="start-pulse p2"></div>
+    </button>
+
+    <p class="intro-note">🔊 Turn up your volume for the full experience!</p>
+  </div>
+
+  <!-- ===== MUSIC CONTROL ===== -->
+  <div class="music-btn" id="musicBtn" title="Toggle Music" style="display:none">
+    <div class="music-icon" id="musicIcon">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- ===== SCENE WRAPPER ===== -->
+  <div id="sceneWrapper">
+
+    <!-- ============================================================ -->
+    <!-- SCENE 1: AMBULANCE ON THE WAY                                 -->
+    <!-- ============================================================ -->
+    <div class="scene active" id="scene1">
+
+      <!-- Sky background decorations -->
+      <div class="sky-bg"></div>
+
+      <!-- Sun -->
+      <div class="sun">
+        <div class="sun-rays"></div>
+      </div>
+
+      <!-- Birds -->
+      <div class="bird bird1"></div>
+      <div class="bird bird2"></div>
+      <div class="bird bird3"></div>
+
+      <!-- Clouds -->
+      <div class="cloud cloud1"></div>
+      <div class="cloud cloud2"></div>
+      <div class="cloud cloud3"></div>
+      <div class="cloud cloud4"></div>
+
+      <!-- Road -->
+      <div class="road">
+        <div class="road-line"></div>
+        <div class="road-line"></div>
+        <div class="road-line"></div>
+      </div>
+      <div class="grass-strip"></div>
+
+      <!-- Hospital (right side) -->
+      <div class="hospital">
+        <div class="hospital-body">
+          <!-- Windows -->
+          <div class="hosp-windows">
+            <div class="hosp-win lit"></div>
+            <div class="hosp-win lit"></div>
+            <div class="hosp-win"></div>
+            <div class="hosp-win lit"></div>
+          </div>
+          <!-- Cross sign -->
+          <div class="hosp-cross">
+            <div class="cross-h"></div>
+            <div class="cross-v"></div>
+          </div>
+        </div>
+        <div class="hospital-roof"></div>
+        <div class="hospital-door"></div>
+        <div class="hospital-sign">HOSPITAL</div>
+        <!-- Flag on top -->
+        <div class="hosp-flag-pole">
+          <div class="hosp-flag"></div>
+        </div>
+      </div>
+
+      <!-- Trees -->
+      <div class="tree tree1"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+      <div class="tree tree2"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+
+      <!-- Ambulance -->
+      <div class="ambulance" id="ambulance">
+        <!-- Body -->
+        <div class="amb-body">
+          <!-- Cross on side -->
+          <div class="amb-cross">
+            <div class="cross-h"></div>
+            <div class="cross-v"></div>
+          </div>
+          <!-- AMBULANCE text -->
+          <div class="amb-text">AMBULANCE</div>
+          <!-- Windows -->
+          <div class="amb-window-front"></div>
+          <div class="amb-window-side"></div>
+          <!-- Siren lights -->
+          <div class="siren-bar">
+            <div class="siren-light red" id="siren1"></div>
+            <div class="siren-light blue" id="siren2"></div>
+            <div class="siren-light red" id="siren3"></div>
+          </div>
+          <!-- Rear doors -->
+          <div class="amb-rear-door left" id="rearDoorL"></div>
+          <div class="amb-rear-door right" id="rearDoorR"></div>
+        </div>
+        <!-- Wheels -->
+        <div class="wheel wheel-front" id="wheelF">
+          <div class="wheel-hub"></div>
+          <div class="spoke s1"></div>
+          <div class="spoke s2"></div>
+          <div class="spoke s3"></div>
+          <div class="spoke s4"></div>
+        </div>
+        <div class="wheel wheel-rear" id="wheelR">
+          <div class="wheel-hub"></div>
+          <div class="spoke s1"></div>
+          <div class="spoke s2"></div>
+          <div class="spoke s3"></div>
+          <div class="spoke s4"></div>
+        </div>
+        <!-- Suspension bounce indicator -->
+        <div class="exhaust"></div>
+      </div>
+
+      <!-- Scene text -->
+      <div class="scene1-text" id="scene1Text">
+        <h2 class="s1-title">🚨 Emergency!</h2>
+        <p class="s1-sub">A special nurse mission is coming...</p>
+        <p class="s1-hint">Please stay tuned. Someone special is on the way! 💗</p>
+      </div>
+
+      <!-- Scene skip button -->
+      <button class="skip-btn" id="skipBtn1">Skip →</button>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SCENE 2: NURSE RESCUE MISSION                                 -->
+    <!-- ============================================================ -->
+    <div class="scene" id="scene2">
+      <div class="sky-bg hospital-bg"></div>
+
+      <!-- Hospital building (static background) -->
+      <div class="hosp-bg-wall"></div>
+      <div class="hosp-bg-sign">HOSPITAL</div>
+      <div class="hosp-bg-cross">
+        <div class="cross-h"></div>
+        <div class="cross-v"></div>
+      </div>
+
+      <!-- Parked ambulance (static) -->
+      <div class="parked-ambulance">
+        <div class="amb-body">
+          <div class="amb-cross"><div class="cross-h"></div><div class="cross-v"></div></div>
+          <div class="amb-text">AMBULANCE</div>
+          <div class="amb-window-front"></div>
+          <div class="amb-window-side"></div>
+          <div class="siren-bar">
+            <div class="siren-light red"></div>
+            <div class="siren-light blue"></div>
+            <div class="siren-light red"></div>
+          </div>
+          <!-- Rear doors (open state) -->
+          <div class="amb-rear-door left open"></div>
+          <div class="amb-rear-door right open"></div>
+        </div>
+        <div class="wheel wheel-front"><div class="wheel-hub"></div></div>
+        <div class="wheel wheel-rear"><div class="wheel-hub"></div></div>
+      </div>
+
+      <!-- Ground / road -->
+      <div class="scene2-ground"></div>
+
+      <!-- Nurse character — SVG detailed -->
+      <div class="nurse-char" id="nurseChar">
+        <svg class="nurse-svg-s2" id="nurseSvgS2" viewBox="0 0 110 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Hair back -->
+          <ellipse cx="55" cy="50" rx="28" ry="32" fill="#c87040"/>
+          <!-- Head -->
+          <ellipse cx="55" cy="54" rx="25" ry="27" fill="#ffd8a8"/>
+          <!-- Nurse cap -->
+          <rect x="31" y="25" width="48" height="18" rx="7" fill="white" stroke="#ffb3c6" stroke-width="2"/>
+          <rect x="47" y="27" width="16" height="13" rx="2" fill="#ff6b8b" opacity="0.9"/>
+          <rect x="53" y="25" width="4" height="18" rx="2" fill="#ff6b8b"/>
+          <!-- Hair sides -->
+          <ellipse cx="31" cy="62" rx="7" ry="12" fill="#c87040"/>
+          <ellipse cx="79" cy="62" rx="7" ry="12" fill="#c87040"/>
+          <ellipse cx="55" cy="80" rx="20" ry="7" fill="#c87040"/>
+          <!-- Eyes (will blink via CSS) -->
+          <g class="nurse-eyes-g">
+            <ellipse cx="46" cy="55" rx="5.5" ry="6.5" fill="white" stroke="#e8c090" stroke-width="1"/>
+            <ellipse cx="64" cy="55" rx="5.5" ry="6.5" fill="white" stroke="#e8c090" stroke-width="1"/>
+            <ellipse class="nurse-pupil" cx="47" cy="56" rx="3.5" ry="4" fill="#3a2010"/>
+            <ellipse class="nurse-pupil" cx="65" cy="56" rx="3.5" ry="4" fill="#3a2010"/>
+            <circle cx="49" cy="54" r="1.3" fill="white"/>
+            <circle cx="67" cy="54" r="1.3" fill="white"/>
+            <!-- Eyelashes -->
+            <line x1="41" y1="50" x2="39" y2="47" stroke="#3a2010" stroke-width="1" stroke-linecap="round"/>
+            <line x1="45" y1="49" x2="45" y2="46" stroke="#3a2010" stroke-width="1" stroke-linecap="round"/>
+            <line x1="49" y1="50" x2="51" y2="47" stroke="#3a2010" stroke-width="1" stroke-linecap="round"/>
+            <line x1="59" y1="50" x2="58" y2="47" stroke="#3a2010" stroke-width="1" stroke-linecap="round"/>
+            <line x1="63" y1="49" x2="63" y2="46" stroke="#3a2010" stroke-width="1" stroke-linecap="round"/>
+            <line x1="67" y1="50" x2="69" y2="47" stroke="#3a2010" stroke-width="1" stroke-linecap="round"/>
+            <!-- Blink overlay (animated) -->
+            <rect class="blink-lid left-lid" x="40" y="52" width="12" height="0" rx="3" fill="#ffd8a8"/>
+            <rect class="blink-lid right-lid" x="58" y="52" width="12" height="0" rx="3" fill="#ffd8a8"/>
+          </g>
+          <!-- Blush -->
+          <ellipse cx="38" cy="64" rx="6" ry="4" fill="#ff9eba" opacity="0.45"/>
+          <ellipse cx="72" cy="64" rx="6" ry="4" fill="#ff9eba" opacity="0.45"/>
+          <!-- Nose -->
+          <ellipse cx="55" cy="65" rx="2.5" ry="1.8" fill="#e8b888" opacity="0.7"/>
+          <!-- Smile (happy expression) -->
+          <path class="nurse-smile-path" d="M 46 71 Q 55 79 64 71" stroke="#c86040" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Neck -->
+          <rect x="49" y="79" width="12" height="9" rx="4" fill="#ffd8a8"/>
+          <!-- Uniform -->
+          <path d="M 22 100 Q 24 87 36 85 L 55 91 L 74 85 Q 86 87 88 100 L 92 158 L 18 158 Z" fill="#f0e8ff" stroke="#c8b6e2" stroke-width="2"/>
+          <!-- Collar -->
+          <path d="M 36 85 L 50 97 L 55 91 L 60 97 L 74 85" fill="white" stroke="#c8b6e2" stroke-width="1.5"/>
+          <!-- Buttons -->
+          <circle cx="55" cy="108" r="2.5" fill="#c8b6e2"/>
+          <circle cx="55" cy="120" r="2.5" fill="#c8b6e2"/>
+          <circle cx="55" cy="132" r="2.5" fill="#c8b6e2"/>
+          <!-- Pocket with cross -->
+          <rect x="26" y="108" width="18" height="14" rx="3" fill="white" stroke="#c8b6e2" stroke-width="1.5"/>
+          <line x1="35" y1="108" x2="35" y2="122" stroke="#ff6b8b" stroke-width="2"/>
+          <line x1="26" y1="115" x2="44" y2="115" stroke="#ff6b8b" stroke-width="2"/>
+          <!-- Left arm (walking motion) -->
+          <path class="arm-left" d="M 22 100 Q 10 112 8 128 Q 7 140 14 143" stroke="#c8b6e2" stroke-width="2.5" fill="#f0e8ff" stroke-linejoin="round"/>
+          <ellipse cx="13" cy="146" rx="6" ry="5" fill="#ffd8a8" stroke="#e8c090" stroke-width="1"/>
+          <!-- Right arm — holds stethoscope -->
+          <path class="arm-right" d="M 88 100 Q 100 110 102 125 Q 102 136 96 139" stroke="#c8b6e2" stroke-width="2.5" fill="#f0e8ff" stroke-linejoin="round"/>
+          <ellipse cx="95" cy="142" rx="6" ry="5" fill="#ffd8a8" stroke="#e8c090" stroke-width="1"/>
+          <!-- Stethoscope -->
+          <path class="steth-svg" d="M 65 95 Q 76 103 78 115 Q 80 126 74 130" stroke="#555" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0"/>
+          <circle class="steth-svg" cx="74" cy="133" r="5" fill="#888" stroke="#555" stroke-width="1.5" opacity="0"/>
+          <!-- Skirt -->
+          <path d="M 18 158 Q 20 180 28 185 L 82 185 Q 90 180 92 158 Z" fill="#e8d8ff" stroke="#c8b6e2" stroke-width="1.5"/>
+          <!-- Legs -->
+          <rect class="leg-left" x="34" y="183" width="14" height="20" rx="5" fill="#ffd8a8" stroke="#e8c090" stroke-width="1"/>
+          <rect class="leg-right" x="62" y="183" width="14" height="20" rx="5" fill="#ffd8a8" stroke="#e8c090" stroke-width="1"/>
+          <!-- Shoes -->
+          <ellipse cx="41" cy="203" rx="10" ry="5" fill="white" stroke="#aaa" stroke-width="1.5"/>
+          <ellipse cx="69" cy="203" rx="10" ry="5" fill="white" stroke="#aaa" stroke-width="1.5"/>
+        </svg>
+        <!-- Floating hearts around nurse -->
+        <div class="nurse-hearts" id="nurseHearts">
+          <div class="f-heart h1">💗</div>
+          <div class="f-heart h2">💕</div>
+          <div class="f-heart h3">❤️</div>
+        </div>
+      </div>
+
+      <!-- Patient stretcher -->
+      <div class="stretcher" id="stretcher">
+        <div class="stretcher-frame">
+          <div class="stretcher-legs">
+            <div class="str-leg"></div>
+            <div class="str-leg"></div>
+          </div>
+          <!-- Patient on stretcher -->
+          <div class="patient">
+            <div class="patient-body">
+              <div class="patient-blanket"></div>
+              <div class="patient-head">
+                <div class="patient-face">
+                  <div class="patient-eyes">
+                    <div class="p-eye left"><div class="pupil"></div></div>
+                    <div class="p-eye right"><div class="pupil"></div></div>
+                  </div>
+                  <div class="p-smile"></div>
+                  <div class="p-blush l"></div>
+                  <div class="p-blush r"></div>
+                </div>
+                <div class="patient-hair"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Wheels -->
+        <div class="str-wheel w1"></div>
+        <div class="str-wheel w2"></div>
+      </div>
+
+      <!-- Medical effect symbols -->
+      <div class="med-symbols" id="medSymbols">
+        <div class="med-sym sym1">❤️</div>
+        <div class="med-sym sym2">💊</div>
+        <div class="med-sym sym3">🩺</div>
+        <div class="med-sym sym4">✨</div>
+        <div class="med-sym sym5">💉</div>
+      </div>
+
+      <!-- Scene 2 status text -->
+      <div class="scene2-text" id="scene2Text">
+        <div class="text-bubble" id="textBubble">
+          <p id="scene2Msg">🚑 Nurse is arriving...</p>
+        </div>
+      </div>
+
+      <button class="skip-btn" id="skipBtn2">Skip →</button>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SCENE 3: THE MYSTERIOUS BUTTON                                -->
+    <!-- ============================================================ -->
+    <div class="scene" id="scene3">
+      <div class="sky-bg s3-bg"></div>
+
+      <!-- Sparkle decorations -->
+      <div class="sparkles" id="sparkles3">
+        <div class="sparkle sp1">✦</div>
+        <div class="sparkle sp2">✦</div>
+        <div class="sparkle sp3">✦</div>
+        <div class="sparkle sp4">★</div>
+        <div class="sparkle sp5">✦</div>
+      </div>
+
+      <!-- Nurse standing, waving — SVG detailed -->
+      <div class="nurse-s3" id="nurseS3">
+        <svg class="nurse-svg-s3" viewBox="0 0 130 230" xmlns="http://www.w3.org/2000/svg">
+          <!-- Hair back -->
+          <ellipse cx="65" cy="56" rx="32" ry="36" fill="#c87040"/>
+          <!-- Head -->
+          <ellipse cx="65" cy="60" rx="29" ry="31" fill="#ffd8a8"/>
+          <!-- Nurse cap -->
+          <rect x="37" y="27" width="56" height="21" rx="8" fill="white" stroke="#ffb3c6" stroke-width="2.5"/>
+          <rect x="55" y="30" width="20" height="15" rx="3" fill="#ff6b8b" opacity="0.9"/>
+          <rect x="63" y="27" width="4" height="21" rx="2" fill="#ff6b8b"/>
+          <!-- Hair sides -->
+          <ellipse cx="37" cy="70" rx="9" ry="15" fill="#c87040"/>
+          <ellipse cx="93" cy="70" rx="9" ry="15" fill="#c87040"/>
+          <ellipse cx="65" cy="92" rx="24" ry="8" fill="#c87040"/>
+          <!-- Eyes (big and cute) -->
+          <ellipse cx="54" cy="61" rx="7" ry="8" fill="white" stroke="#e8c090" stroke-width="1.5"/>
+          <ellipse cx="76" cy="61" rx="7" ry="8" fill="white" stroke="#e8c090" stroke-width="1.5"/>
+          <ellipse cx="55" cy="62" rx="4.5" ry="5.5" fill="#3a2010"/>
+          <ellipse cx="77" cy="62" rx="4.5" ry="5.5" fill="#3a2010"/>
+          <circle cx="57" cy="60" r="1.8" fill="white"/>
+          <circle cx="79" cy="60" r="1.8" fill="white"/>
+          <!-- Eyelashes -->
+          <line x1="48" y1="55" x2="46" y2="51" stroke="#3a2010" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="53" y1="54" x2="53" y2="50" stroke="#3a2010" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="58" y1="55" x2="60" y2="51" stroke="#3a2010" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="70" y1="55" x2="69" y2="51" stroke="#3a2010" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="75" y1="54" x2="75" y2="50" stroke="#3a2010" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="80" y1="55" x2="82" y2="51" stroke="#3a2010" stroke-width="1.3" stroke-linecap="round"/>
+          <!-- Blush -->
+          <ellipse cx="45" cy="72" rx="8" ry="6" fill="#ff9eba" opacity="0.5"/>
+          <ellipse cx="85" cy="72" rx="8" ry="6" fill="#ff9eba" opacity="0.5"/>
+          <!-- Nose -->
+          <ellipse cx="65" cy="73" rx="3" ry="2" fill="#e8b888" opacity="0.7"/>
+          <!-- Big happy smile -->
+          <path d="M 53 80 Q 65 92 77 80" stroke="#c86040" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M 53 80 Q 65 92 77 80" stroke="none" fill="#ff9eba" opacity="0.3"/>
+          <!-- Neck -->
+          <rect x="58" y="89" width="14" height="10" rx="5" fill="#ffd8a8"/>
+          <!-- Uniform body -->
+          <path d="M 25 115 Q 28 100 42 97 L 65 104 L 88 97 Q 102 100 105 115 L 110 180 L 20 180 Z" fill="#f0e8ff" stroke="#c8b6e2" stroke-width="2.5"/>
+          <!-- Collar -->
+          <path d="M 42 97 L 58 112 L 65 104 L 72 112 L 88 97" fill="white" stroke="#c8b6e2" stroke-width="2"/>
+          <!-- Heart badge -->
+          <path d="M 76 118 Q 80 113 84 118 Q 88 113 92 118 Q 92 125 84 130 Q 76 125 76 118 Z" fill="#ff8fab"/>
+          <!-- Buttons -->
+          <circle cx="65" cy="122" r="3" fill="#c8b6e2"/>
+          <circle cx="65" cy="135" r="3" fill="#c8b6e2"/>
+          <circle cx="65" cy="148" r="3" fill="#c8b6e2"/>
+          <!-- Pocket -->
+          <rect x="32" y="122" width="22" height="17" rx="4" fill="white" stroke="#c8b6e2" stroke-width="1.5"/>
+          <line x1="43" y1="122" x2="43" y2="139" stroke="#ff6b8b" stroke-width="2.5"/>
+          <line x1="32" y1="130" x2="54" y2="130" stroke="#ff6b8b" stroke-width="2.5"/>
+          <!-- Right arm WAVING (animated) -->
+          <path class="s3-wave-arm" d="M 105 115 Q 118 110 122 96 Q 126 85 118 78" stroke="#c8b6e2" stroke-width="3" fill="#f0e8ff" stroke-linejoin="round"/>
+          <ellipse cx="117" cy="75" rx="8" ry="7" fill="#ffd8a8" stroke="#e8c090" stroke-width="1.5"/>
+          <!-- Waving hand fingers -->
+          <line x1="112" y1="70" x2="110" y2="65" stroke="#ffd8a8" stroke-width="4" stroke-linecap="round"/>
+          <line x1="117" y1="68" x2="116" y2="62" stroke="#ffd8a8" stroke-width="4" stroke-linecap="round"/>
+          <line x1="122" y1="70" x2="122" y2="64" stroke="#ffd8a8" stroke-width="4" stroke-linecap="round"/>
+          <!-- Left arm normal -->
+          <path d="M 25 115 Q 12 125 10 142 Q 10 155 18 157" stroke="#c8b6e2" stroke-width="3" fill="#f0e8ff" stroke-linejoin="round"/>
+          <ellipse cx="17" cy="160" rx="8" ry="6" fill="#ffd8a8" stroke="#e8c090" stroke-width="1.5"/>
+          <!-- Skirt -->
+          <path d="M 20 180 Q 22 206 32 212 L 98 212 Q 108 206 110 180 Z" fill="#e8d8ff" stroke="#c8b6e2" stroke-width="2"/>
+          <!-- Skirt bow -->
+          <path d="M 55 182 Q 65 190 75 182 Q 80 188 65 193 Q 50 188 55 182 Z" fill="#ffb3c6" stroke="#ff8fab" stroke-width="1"/>
+          <!-- Legs -->
+          <rect x="42" y="210" width="17" height="24" rx="6" fill="#ffd8a8" stroke="#e8c090" stroke-width="1.5"/>
+          <rect x="71" y="210" width="17" height="24" rx="6" fill="#ffd8a8" stroke="#e8c090" stroke-width="1.5"/>
+          <!-- Shoes -->
+          <ellipse cx="50" cy="235" rx="13" ry="7" fill="white" stroke="#aaa" stroke-width="2"/>
+          <ellipse cx="79" cy="235" rx="13" ry="7" fill="white" stroke="#aaa" stroke-width="2"/>
+          <!-- Shoe bow -->
+          <path d="M 44 232 Q 50 229 56 232 Q 50 236 44 232 Z" fill="#ffb3c6"/>
+          <path d="M 73 232 Q 79 229 85 232 Q 79 236 73 232 Z" fill="#ffb3c6"/>
+        </svg>
+        <!-- Hearts floating around -->
+        <div class="s3-hearts">
+          <div class="sh h1">💗</div>
+          <div class="sh h2">💕</div>
+          <div class="sh h3">💖</div>
+          <div class="sh h4">💗</div>
+        </div>
+      </div>
+
+      <!-- Scene 3 text content -->
+      <div class="scene3-content" id="scene3Content">
+        <div class="s3-wait-text" id="s3WaitText">
+          <h2>Wait a minute...</h2>
+        </div>
+        <div class="s3-special-text" id="s3SpecialText">
+          <p>There's something special for you! 💗</p>
+        </div>
+
+        <!-- THE BIG BUTTON -->
+        <div class="big-btn-wrap" id="bigBtnWrap">
+          <button class="big-surprise-btn" id="surpriseBtn">
+            <span class="btn-text">TAP HERE!</span>
+            <span class="btn-heart">💗</span>
+            <div class="btn-pulse-ring"></div>
+            <div class="btn-pulse-ring ring2"></div>
+          </button>
+          <p class="btn-hint">Come on, don't be shy. Press the button!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SCENE 4: THE BIG BIRTHDAY SURPRISE                           -->
+    <!-- ============================================================ -->
+    <div class="scene" id="scene4">
+      <div class="sky-bg s4-bg"></div>
+
+      <!-- Canvas for fireworks -->
+      <canvas id="fireworksCanvas"></canvas>
+
+      <!-- Confetti container -->
+      <div id="confettiContainer"></div>
+
+      <!-- BOOM effect overlay -->
+      <div class="boom-overlay" id="boomOverlay">
+        <div class="boom-text">BOOOOM!!! 💥</div>
+      </div>
+
+      <!-- Main birthday content -->
+      <div class="birthday-content" id="birthdayContent">
+
+        <!-- Sparkle decorations -->
+        <div class="bd-sparkles">
+          <div class="bd-sp s1">✨</div>
+          <div class="bd-sp s2">🌟</div>
+          <div class="bd-sp s3">✨</div>
+          <div class="bd-sp s4">⭐</div>
+          <div class="bd-sp s5">✨</div>
+          <div class="bd-sp s6">🌟</div>
+        </div>
+
+        <!-- Birthday header -->
+        <div class="bd-header">
+          <h1 class="bd-title" id="bdMainTitle">HAPPY BIRTHDAY!</h1>
+          <p class="bd-name-title">Adinda Ika Safitri</p>
+          <p class="bd-sub">To Our Favorite Nurse! 🩺</p>
+        </div>
+
+        <!-- Photo frame -->
+        <div class="photo-section">
+          <!-- Floating balloons -->
+          <div class="balloons">
+            <div class="balloon b1">🎈</div>
+            <div class="balloon b2">🎀</div>
+            <div class="balloon b3">🎈</div>
+          </div>
+
+          <div class="photo-frame-wrap" id="photoFrameWrap">
+            <div class="frame-deco d1">🌸</div>
+            <div class="frame-deco d2">⭐</div>
+            <div class="frame-deco d3">🌸</div>
+            <div class="frame-deco d4">💫</div>
+            <div class="photo-frame">
+              <!-- Fallback placeholder shown when image not found -->
+              <div class="photo-placeholder" id="photoPlaceholder">
+                <div class="placeholder-icon">👩‍⚕️</div>
+                <p>Taruh foto di<br><code>assets/foto-ulangtahun.jpg</code></p>
+              </div>
+              <img
+                src="assets/foto-ulangtahun.jpg"
+                alt="Birthday Person"
+                class="birthday-photo"
+                id="birthdayPhoto"
+                onerror="this.style.display='none'; document.getElementById('photoPlaceholder').style.display='flex';"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Birthday cake section -->
+        <div class="cake-section">
+          <div class="cake-wrap" id="cakeWrap">
+
+            <!-- Candles -->
+            <div class="candles">
+              <div class="candle c1">
+                <div class="candle-body"></div>
+                <div class="flame-wrap" id="flame1">
+                  <div class="flame outer"></div>
+                  <div class="flame inner"></div>
+                  <div class="flame-glow"></div>
+                </div>
+              </div>
+              <div class="candle c2">
+                <div class="candle-body"></div>
+                <div class="flame-wrap" id="flame2">
+                  <div class="flame outer"></div>
+                  <div class="flame inner"></div>
+                  <div class="flame-glow"></div>
+                </div>
+              </div>
+              <div class="candle c3">
+                <div class="candle-body"></div>
+                <div class="flame-wrap" id="flame3">
+                  <div class="flame outer"></div>
+                  <div class="flame inner"></div>
+                  <div class="flame-glow"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cake tiers -->
+            <div class="cake-top-tier">
+              <div class="frosting-drip top-drip">
+                <div class="drip d1"></div>
+                <div class="drip d2"></div>
+                <div class="drip d3"></div>
+                <div class="drip d4"></div>
+              </div>
+              <div class="cake-deco-top">
+                <span class="deco-star">⭐</span>
+                <span class="deco-heart">💗</span>
+                <span class="deco-star">⭐</span>
+              </div>
+              <div class="strawberry st1">🍓</div>
+            </div>
+
+            <div class="cake-bottom-tier">
+              <div class="frosting-drip bot-drip">
+                <div class="drip d1"></div>
+                <div class="drip d2"></div>
+                <div class="drip d3"></div>
+                <div class="drip d4"></div>
+                <div class="drip d5"></div>
+              </div>
+              <div class="cake-text-deco">Happy Birthday!</div>
+              <div class="strawberry st2">🍓</div>
+              <div class="strawberry st3">🍓</div>
+              <div class="cake-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+              </div>
+            </div>
+
+            <div class="cake-plate"></div>
+          </div>
+
+          <!-- Candle interaction buttons -->
+          <div class="candle-btns">
+            <button class="wish-btn" id="wishBtn">
+              🕯️ Make a Wish!
+            </button>
+            <button class="relight-btn" id="relightBtn" style="display:none">
+              🔥 Relight Candles
+            </button>
+          </div>
+          <div class="wish-msg" id="wishMsg">May all your wishes come true! ✨</div>
+        </div>
+
+        <!-- Birthday message -->
+        <div class="bd-message">
+          <div class="msg-card">
+            <div class="msg-header">
+              <span>💌</span>
+              <h3>A Message From The Heart</h3>
+              <span>💌</span>
+            </div>
+            <div class="msg-body">
+              <p>Happy Birthday to the sweetest nurse!</p>
+              <p>Congratulations on completing your <strong>Bachelor's Degree in Nursing!</strong> 🎓</p>
+              <p>Semoga semua ilmu yang sudah kamu perjuangkan bisa menjadi manfaat bagi banyak orang. Semoga langkahmu ke depan selalu dipenuhi kebahagiaan, kesehatan, kesuksesan, dan kesempatan untuk meraih semua impianmu.</p>
+              <p>Teruslah menjadi pribadi yang hebat, berhati baik, dan selalu membawa kebahagiaan bagi orang-orang di sekitarmu.</p>
+              <p class="msg-special">You deserve all the happiness in the world!</p>
+              <p>Keep shining, our favorite nurse! 🩺💗</p>
+            </div>
+            <div class="msg-footer">
+              <!-- ✏️ GANTI NAMA DI SINI -->
+              <p class="recipient-name" id="recipientName">[NAMA SAUDARA]</p>
+              <p class="msg-from">With nai 💗</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Replay button -->
+        <div class="replay-wrap">
+          <button class="replay-btn" id="replayBtn">
+            🔄 Watch Again from Start
+          </button>
+        </div>
+
+      </div><!-- end birthday-content -->
+    </div><!-- end scene4 -->
+
+  </div><!-- end sceneWrapper -->
+
+  <!-- Flash overlay for transition -->
+  <div class="flash-overlay" id="flashOverlay"></div>
+
+  <!-- Audio elements -->
+  <audio id="bgMusic" loop>
+    <source src="assets/birthday-music.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="sirenSound" loop>
+    <source src="assets/ambulance-siren.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="popSound">
+    <source src="assets/dragon-studio-pop-402324.mp3" type="audio/mpeg" />
+    <source src="assets/pop-sound.mp3" type="audio/mpeg" />
+  </audio>
+  <!-- Happy Birthday song — plays at Scene 4 reveal -->
+  <audio id="happyBirthdaySong">
+    <source src="assets/happy-birthday-song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,2406 @@
+/* =====================================================
+   BIRTHDAY NURSE WEBSITE — style.css
+   Author: Kiro AI
+   Theme: Cute 2D Cartoon, Pastel Nurse World
+   ===================================================== */
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink:        #ff8fab;
+  --pink-light:  #ffb3c6;
+  --pink-pale:   #ffe4ee;
+  --lavender:    #c8b6e2;
+  --lavender-lt: #e8dff5;
+  --blue-baby:   #a8d8f0;
+  --blue-lt:     #d4eeff;
+  --cream:       #fff9f0;
+  --soft-purple: #d0b4f5;
+  --white:       #ffffff;
+  --text-dark:   #5a3e6b;
+  --text-mid:    #7a5c8a;
+  --green-soft:  #b5e8c8;
+  --yellow:      #ffe680;
+  --orange:      #ffb347;
+  --red-soft:    #ff6b6b;
+  --shadow:      rgba(90, 62, 107, 0.15);
+  --radius:      18px;
+  --radius-sm:   10px;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Quicksand', 'Fredoka', sans-serif;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  background: #fce4f0;
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================================
+   SCENE SYSTEM
+   ===================================================== */
+#sceneWrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+  overflow: hidden;
+}
+
+.scene.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* =====================================================
+   SHARED SKY BACKGROUND
+   ===================================================== */
+.sky-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #c8e6ff 0%, #e8f4ff 45%, #fce4f0 75%, #fff0d9 100%);
+  z-index: 0;
+}
+
+.hospital-bg {
+  background: linear-gradient(180deg, #d4eeff 0%, #edf7ff 50%, #fce4f0 100%);
+}
+.s3-bg {
+  background: radial-gradient(ellipse at 50% 30%, #e8dff5 0%, #d4b8f0 40%, #fce4f0 80%, #ffe4ee 100%);
+}
+.s4-bg {
+  background: radial-gradient(ellipse at 50% 30%, #2a1250 0%, #4a1878 40%, #7b2fb0 70%, #c060e0 100%);
+}
+
+/* =====================================================
+   MUSIC BUTTON
+   ===================================================== */
+.music-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px var(--shadow);
+  border: 2px solid var(--pink-light);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.music-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px var(--shadow); }
+
+.music-icon {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+.music-icon span {
+  display: block;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--pink);
+  transform-origin: bottom;
+}
+.music-icon span:nth-child(1) { height: 10px; }
+.music-icon span:nth-child(2) { height: 18px; }
+.music-icon span:nth-child(3) { height: 12px; }
+
+.music-icon.playing span:nth-child(1) {
+  animation: bar1 0.6s ease-in-out infinite alternate;
+}
+.music-icon.playing span:nth-child(2) {
+  animation: bar2 0.5s ease-in-out infinite alternate;
+}
+.music-icon.playing span:nth-child(3) {
+  animation: bar3 0.7s ease-in-out infinite alternate;
+}
+.music-btn.muted { opacity: 0.45; }
+
+@keyframes bar1 { from { height: 6px; } to { height: 18px; } }
+@keyframes bar2 { from { height: 18px; } to { height: 6px; } }
+@keyframes bar3 { from { height: 8px; } to { height: 16px; } }
+
+/* =====================================================
+   SKIP BUTTON
+   ===================================================== */
+.skip-btn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  background: rgba(255,255,255,0.75);
+  border: 2px solid var(--pink-light);
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--pink);
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: all 0.2s;
+}
+.skip-btn:hover { background: var(--pink-light); color: white; transform: translateX(2px); }
+
+/* =====================================================
+   FLASH OVERLAY (Scene transition)
+   ===================================================== */
+.flash-overlay {
+  position: fixed;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10000;
+  transition: opacity 0.25s ease;
+}
+.flash-overlay.flash { opacity: 1; }
+
+/* =====================================================
+   SCENE 1 ELEMENTS
+   ===================================================== */
+
+/* Sun */
+.sun {
+  position: absolute;
+  top: 60px;
+  right: 120px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe878 30%, #ffd060 100%);
+  box-shadow: 0 0 30px 10px rgba(255,220,80,0.4);
+  z-index: 2;
+  animation: sunPulse 3s ease-in-out infinite;
+}
+@keyframes sunPulse {
+  0%,100% { box-shadow: 0 0 30px 10px rgba(255,220,80,0.4); }
+  50% { box-shadow: 0 0 50px 20px rgba(255,220,80,0.6); }
+}
+.sun-rays {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255,230,80,0.35) 0deg, transparent 20deg, rgba(255,230,80,0.35) 40deg);
+  animation: sunRaysSpin 12s linear infinite;
+}
+@keyframes sunRaysSpin { to { transform: rotate(360deg); } }
+
+/* Birds */
+.bird {
+  position: absolute;
+  z-index: 3;
+  width: 24px;
+  height: 10px;
+}
+.bird::before, .bird::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 10px;
+  border-top: 3px solid #7a9bcc;
+  border-radius: 50% 50% 0 0;
+}
+.bird::before { left: 0; border-radius: 100% 0 0 0; }
+.bird::after  { right: 0; border-radius: 0 100% 0 0; }
+
+.bird1 { top: 90px; left: 15%; animation: birdFly 18s linear infinite; }
+.bird2 { top: 110px; left: 22%; animation: birdFly 24s linear 4s infinite; transform: scale(0.7); }
+.bird3 { top: 75px; left: 8%;  animation: birdFly 20s linear 8s infinite; transform: scale(0.85); }
+
+@keyframes birdFly {
+  0%   { transform: translateX(-50px); opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { transform: translateX(110vw); opacity: 0; }
+}
+
+/* Clouds */
+.cloud {
+  position: absolute;
+  z-index: 2;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.88);
+}
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: rgba(255,255,255,0.88);
+  border-radius: 50%;
+}
+
+.cloud1 { width:120px; height:38px; top:70px; left:5%; animation: cloudDrift 28s linear infinite; }
+.cloud1::before { width:60px; height:52px; top:-22px; left:18px; }
+.cloud1::after  { width:40px; height:38px; top:-14px; left:62px; }
+
+.cloud2 { width:90px; height:28px; top:100px; left:30%; animation: cloudDrift 35s linear 5s infinite; }
+.cloud2::before { width:44px; height:38px; top:-16px; left:14px; }
+.cloud2::after  { width:30px; height:28px; top:-10px; left:46px; }
+
+.cloud3 { width:140px; height:44px; top:50px; left:55%; animation: cloudDrift 42s linear 10s infinite; }
+.cloud3::before { width:70px; height:60px; top:-26px; left:22px; }
+.cloud3::after  { width:50px; height:46px; top:-18px; left:76px; }
+
+.cloud4 { width:80px; height:24px; top:85px; left:75%; animation: cloudDrift 32s linear 2s infinite; }
+.cloud4::before { width:36px; height:34px; top:-14px; left:12px; }
+.cloud4::after  { width:26px; height:24px; top:-8px;  left:40px; }
+
+@keyframes cloudDrift {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(50px); }
+}
+
+/* Road */
+.road {
+  position: absolute;
+  bottom: 80px;
+  left: 0; right: 0;
+  height: 65px;
+  background: #9eaabd;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  overflow: hidden;
+}
+.road-line {
+  width: 80px;
+  height: 10px;
+  background: #f9e76a;
+  border-radius: 4px;
+  animation: roadLines 1.5s linear infinite;
+}
+@keyframes roadLines {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100px); }
+}
+
+.grass-strip {
+  position: absolute;
+  bottom: 0;
+  left: 0; right: 0;
+  height: 82px;
+  background: linear-gradient(180deg, #7dd87c 0%, #55c255 100%);
+  z-index: 2;
+}
+.grass-strip::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0; right: 0;
+  height: 20px;
+  background: radial-gradient(ellipse 10px 14px at 50% 100%, #7dd87c 100%, transparent 100%);
+  background-size: 20px 20px;
+  background-repeat: repeat-x;
+}
+
+/* Trees */
+.tree {
+  position: absolute;
+  z-index: 4;
+  bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tree-top {
+  width: 42px; height: 54px;
+  background: radial-gradient(ellipse at 50% 60%, #68c966 0%, #4aab48 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+.tree-trunk {
+  width: 12px; height: 20px;
+  background: #a0693a;
+  border-radius: 2px;
+}
+.tree1 { left: 15%; }
+.tree2 { left: 25%; }
+
+/* Hospital */
+.hospital {
+  position: absolute;
+  right: 30px;
+  bottom: 78px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hospital-body {
+  position: relative;
+  width: 160px;
+  height: 100px;
+  background: #f8f4ff;
+  border-radius: 8px 8px 0 0;
+  box-shadow: inset 0 0 0 3px #c8b6e2, 4px 4px 12px rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+}
+.hospital-roof {
+  width: 180px; height: 28px;
+  background: var(--pink);
+  border-radius: 10px 10px 0 0;
+  margin-bottom: -2px;
+  box-shadow: 0 -4px 10px rgba(255,100,140,0.3);
+}
+.hospital-door {
+  width: 36px; height: 46px;
+  background: linear-gradient(180deg, #c8b6e2 0%, #a89bc8 100%);
+  border-radius: 18px 18px 0 0;
+  position: absolute;
+  bottom: 0;
+  left: 50%; transform: translateX(-50%);
+  border: 2px solid #9080b8;
+}
+.hospital-sign {
+  position: absolute;
+  bottom: -34px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--pink);
+  padding: 4px 14px;
+  border-radius: 8px;
+  letter-spacing: 2px;
+  box-shadow: 0 2px 8px var(--shadow);
+  white-space: nowrap;
+}
+.hosp-windows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 8px;
+}
+.hosp-win {
+  width: 28px; height: 24px;
+  background: #b8d8f0;
+  border-radius: 4px;
+  border: 2px solid #c8b6e2;
+  position: relative;
+}
+.hosp-win.lit { background: #fff9a0; animation: winBlink 2.5s ease-in-out infinite; }
+@keyframes winBlink {
+  0%,100% { background: #fff9a0; }
+  50% { background: #ffe040; }
+}
+.hosp-cross {
+  position: absolute;
+  top: 10px; right: 12px;
+  width: 28px; height: 28px;
+}
+.hosp-cross .cross-h {
+  position: absolute;
+  top: 50%; left: 0;
+  transform: translateY(-50%);
+  width: 100%; height: 10px;
+  background: var(--red-soft);
+  border-radius: 2px;
+}
+.hosp-cross .cross-v {
+  position: absolute;
+  left: 50%; top: 0;
+  transform: translateX(-50%);
+  width: 10px; height: 100%;
+  background: var(--red-soft);
+  border-radius: 2px;
+}
+.hosp-flag-pole {
+  position: absolute;
+  top: -50px; right: 10px;
+  width: 3px; height: 44px;
+  background: #aaa;
+}
+.hosp-flag {
+  position: absolute;
+  top: 0; left: 3px;
+  width: 28px; height: 18px;
+  background: var(--pink);
+  clip-path: polygon(0 0, 100% 20%, 100% 80%, 0 100%);
+  animation: flagWave 2s ease-in-out infinite;
+  transform-origin: left center;
+}
+@keyframes flagWave {
+  0%,100% { clip-path: polygon(0 0, 100% 20%, 100% 80%, 0 100%); }
+  50% { clip-path: polygon(0 5%, 100% 0%, 100% 95%, 0 100%); }
+}
+
+/* ---- AMBULANCE ---- */
+.ambulance {
+  position: absolute;
+  bottom: 95px;
+  left: -260px;
+  z-index: 10;
+  /* animation set dynamically via JS */
+}
+
+@keyframes ambBounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.amb-body {
+  position: relative;
+  width: 220px;
+  height: 100px;
+  background: linear-gradient(135deg, #f0f0f0 0%, #e0e8f8 100%);
+  border-radius: 12px 20px 10px 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+  border: 2.5px solid #ccd5e8;
+}
+
+/* Ambulance cab roof shape */
+.amb-body::before {
+  content: '';
+  position: absolute;
+  top: -24px;
+  right: 0;
+  width: 65px;
+  height: 28px;
+  background: linear-gradient(135deg, #e8ecf8 0%, #d8e0f0 100%);
+  border-radius: 10px 14px 0 0;
+  border: 2px solid #ccd5e8;
+  border-bottom: none;
+}
+
+.amb-cross {
+  position: absolute;
+  top: 20px; left: 20px;
+  width: 36px; height: 36px;
+}
+.amb-cross .cross-h {
+  position: absolute;
+  top: 50%; left: 0;
+  transform: translateY(-50%);
+  width: 100%; height: 14px;
+  background: var(--red-soft);
+  border-radius: 3px;
+}
+.amb-cross .cross-v {
+  position: absolute;
+  left: 50%; top: 0;
+  transform: translateX(-50%);
+  width: 14px; height: 100%;
+  background: var(--red-soft);
+  border-radius: 3px;
+}
+
+.amb-text {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(-1); /* mirror text */
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--red-soft);
+  white-space: nowrap;
+}
+
+.amb-window-front {
+  position: absolute;
+  top: -20px;
+  right: 6px;
+  width: 50px;
+  height: 22px;
+  background: rgba(180,210,255,0.7);
+  border-radius: 4px 10px 0 0;
+  border: 1.5px solid #aac8e8;
+}
+.amb-window-side {
+  position: absolute;
+  top: 15px;
+  right: 70px;
+  width: 44px;
+  height: 32px;
+  background: rgba(180,210,255,0.7);
+  border-radius: 6px;
+  border: 1.5px solid #aac8e8;
+}
+
+.siren-bar {
+  position: absolute;
+  top: -38px;
+  left: 60px;
+  width: 80px;
+  height: 16px;
+  background: #333;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 2px 4px;
+}
+.siren-light {
+  width: 18px; height: 10px;
+  border-radius: 4px;
+}
+.siren-light.red {
+  background: #ff3030;
+  animation: sirenRed 0.5s steps(1) infinite;
+  box-shadow: 0 0 8px 2px rgba(255,50,50,0.7);
+}
+.siren-light.blue {
+  background: #3080ff;
+  animation: sirenBlue 0.5s steps(1) 0.25s infinite;
+  box-shadow: 0 0 8px 2px rgba(50,100,255,0.7);
+}
+@keyframes sirenRed  { 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+@keyframes sirenBlue { 0%,49%{opacity:0;} 50%,100%{opacity:1;} }
+
+/* Rear doors */
+.amb-rear-door {
+  position: absolute;
+  top: 4px;
+  width: 28px;
+  height: 92px;
+  background: #e0e8f8;
+  border: 2px solid #ccd5e8;
+  border-radius: 2px;
+}
+.amb-rear-door.left  { left: -30px; border-radius: 6px 0 0 6px; }
+.amb-rear-door.right { left: -30px; }
+.amb-rear-door.open.left  {
+  transform-origin: right center;
+  transform: rotateY(-80deg);
+}
+.amb-rear-door.open.right {
+  transform-origin: right center;
+  transform: rotateY(80deg);
+  left: -60px;
+}
+
+/* Wheels */
+.wheel {
+  position: absolute;
+  bottom: -22px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #666 0%, #333 100%);
+  border: 4px solid #555;
+  animation: wheelSpin 0.4s linear infinite;
+}
+.wheel-front { right: 20px; }
+.wheel-rear  { left: 20px; }
+
+.wheel-hub {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #ccc;
+  border: 2px solid #aaa;
+}
+.spoke {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 40%; height: 2px;
+  background: #aaa;
+  transform-origin: 0 50%;
+  border-radius: 2px;
+}
+.s1 { transform: rotate(0deg) translateX(-2px); }
+.s2 { transform: rotate(90deg) translateX(-2px); }
+.s3 { transform: rotate(180deg) translateX(-2px); }
+.s4 { transform: rotate(270deg) translateX(-2px); }
+
+@keyframes wheelSpin { to { transform: rotate(360deg); } }
+
+/* Exhaust puffs */
+.exhaust {
+  position: absolute;
+  left: -8px;
+  bottom: 20px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: rgba(200,200,200,0.5);
+  animation: exhaust 0.8s ease-out infinite;
+}
+@keyframes exhaust {
+  0%  { transform: translateX(0) scale(0.4); opacity: 0.6; }
+  100%{ transform: translateX(-40px) scale(1.6); opacity: 0; }
+}
+
+/* Scene 1 text */
+.scene1-text {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 20;
+  animation: fadeInDown 1s ease 0.5s both;
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.s1-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  font-weight: 700;
+  color: var(--red-soft);
+  text-shadow: 0 2px 10px rgba(255,100,100,0.3);
+  margin-bottom: 6px;
+}
+.s1-sub {
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  color: var(--text-mid);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.s1-hint {
+  font-size: clamp(0.8rem, 2vw, 0.95rem);
+  color: var(--pink);
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* =====================================================
+   SCENE 2 ELEMENTS
+   ===================================================== */
+.scene2-ground {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 100px;
+  background: linear-gradient(180deg, #7dd87c 0%, #55c255 100%);
+  z-index: 2;
+}
+.scene2-ground::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 20px;
+  background: #9eaabd;
+}
+
+/* Hospital BG Wall */
+.hosp-bg-wall {
+  position: absolute;
+  bottom: 80px;
+  right: 0;
+  width: 55%;
+  height: 65%;
+  background: #f8f4ff;
+  border-radius: 10px 10px 0 0;
+  border: 3px solid #c8b6e2;
+  z-index: 1;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+}
+.hosp-bg-wall::before {
+  content: '';
+  position: absolute;
+  top: -24px; left: -3px; right: -3px;
+  height: 28px;
+  background: var(--pink);
+  border-radius: 10px 10px 0 0;
+}
+.hosp-bg-sign {
+  position: absolute;
+  bottom: 76px;
+  right: 50%;
+  transform: translateX(50%);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: white;
+  background: var(--pink);
+  padding: 5px 20px;
+  border-radius: 10px;
+  letter-spacing: 2px;
+  z-index: 10;
+}
+.hosp-bg-cross {
+  position: absolute;
+  top: 20%; right: 10%;
+  width: 48px; height: 48px;
+  z-index: 3;
+}
+.hosp-bg-cross .cross-h {
+  position: absolute;
+  top: 50%; left: 0;
+  transform: translateY(-50%);
+  width: 100%; height: 18px;
+  background: var(--red-soft);
+  border-radius: 4px;
+}
+.hosp-bg-cross .cross-v {
+  position: absolute;
+  left: 50%; top: 0;
+  transform: translateX(-50%);
+  width: 18px; height: 100%;
+  background: var(--red-soft);
+  border-radius: 4px;
+}
+
+/* Parked ambulance */
+.parked-ambulance {
+  position: absolute;
+  bottom: 92px;
+  left: 20px;
+  z-index: 6;
+  transform: scale(0.75);
+  transform-origin: bottom left;
+}
+.parked-ambulance .siren-light { animation: none; opacity: 0.4; }
+.parked-ambulance .amb-rear-door.left {
+  transform-origin: right center;
+  animation: openDoor 1s ease 0.5s both;
+}
+.parked-ambulance .amb-rear-door.right {
+  transform-origin: right center;
+  animation: openDoorR 1s ease 0.5s both;
+}
+@keyframes openDoor  { from{transform:rotateY(0);} to{transform:rotateY(-75deg);} }
+@keyframes openDoorR { from{transform:rotateY(0);} to{transform:rotateY(75deg);} }
+
+/* ---- NURSE CHARACTER (Scene 2) ---- */
+.nurse-char {
+  position: absolute;
+  bottom: 90px;
+  left: -120px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nurse-head {
+  position: relative;
+  width: 54px; height: 56px;
+  margin-bottom: -4px;
+  z-index: 2;
+}
+.nurse-hair {
+  position: absolute;
+  inset: 0;
+  background: #c87040;
+  border-radius: 50%;
+  clip-path: ellipse(50% 55% at 50% 45%);
+}
+.nurse-hair::before {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: -4px; right: -4px;
+  height: 16px;
+  background: #c87040;
+  border-radius: 0 0 50% 50%;
+}
+.nurse-face {
+  position: absolute;
+  top: 8px;
+  left: 4px; right: 4px;
+  bottom: 4px;
+  background: #ffddb4;
+  border-radius: 46% 46% 44% 44% / 50% 50% 44% 44%;
+  overflow: hidden;
+}
+.nurse-eyes {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 8px 0;
+}
+.nurse-eye {
+  width: 11px; height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c8a060;
+}
+.nurse-eye .pupil {
+  width: 7px; height: 7px;
+  background: #3a2010;
+  border-radius: 50%;
+}
+.nurse-blush {
+  position: absolute;
+  bottom: 10px;
+  width: 10px; height: 6px;
+  background: rgba(255,120,120,0.5);
+  border-radius: 50%;
+}
+.nurse-blush.left  { left: 4px; }
+.nurse-blush.right { right: 4px; }
+.nurse-smile {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px; height: 8px;
+  border-bottom: 3px solid #c86040;
+  border-radius: 0 0 50% 50%;
+}
+.nurse-cap {
+  position: absolute;
+  top: -6px; left: 6px; right: 6px;
+  height: 22px;
+  background: white;
+  border-radius: 8px 8px 2px 2px;
+  border: 2px solid var(--pink-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cap-cross {
+  position: relative;
+  width: 14px; height: 14px;
+}
+.cap-cross::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0;
+  transform: translateY(-50%);
+  width: 100%; height: 5px;
+  background: var(--red-soft);
+  border-radius: 1px;
+}
+.cap-cross::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 0;
+  transform: translateX(-50%);
+  width: 5px; height: 100%;
+  background: var(--red-soft);
+  border-radius: 1px;
+}
+
+.nurse-body {
+  position: relative;
+  width: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.nurse-uniform {
+  position: relative;
+  width: 48px; height: 56px;
+  background: linear-gradient(180deg, #f8f0ff 0%, #e8d8f8 100%);
+  border-radius: 10px 10px 4px 4px;
+  border: 2px solid var(--lavender);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nurse-pocket {
+  position: absolute;
+  bottom: 10px; left: 6px;
+  width: 18px; height: 14px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 3px;
+  border: 1.5px solid var(--lavender);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pocket-cross {
+  position: relative;
+  width: 10px; height: 10px;
+}
+.pocket-cross::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0;
+  transform: translateY(-50%);
+  width: 100%; height: 4px;
+  background: var(--red-soft);
+  border-radius: 1px;
+}
+.pocket-cross::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 0;
+  transform: translateX(-50%);
+  width: 4px; height: 100%;
+  background: var(--red-soft);
+  border-radius: 1px;
+}
+.nurse-arm {
+  position: absolute;
+  width: 12px; height: 42px;
+  background: linear-gradient(180deg, #f8f0ff, #e8d8f8);
+  border-radius: 6px;
+  border: 1.5px solid var(--lavender);
+  top: 6px;
+}
+.nurse-arm.left  { left: -13px; transform: rotate(15deg); transform-origin: top center; }
+.nurse-arm.right { right: -13px; transform: rotate(-15deg); transform-origin: top center; }
+
+/* Stethoscope */
+.stethoscope {
+  position: absolute;
+  bottom: -16px;
+  left: -8px;
+  opacity: 0;
+}
+.steth-tube {
+  width: 24px; height: 20px;
+  border: 3px solid #666;
+  border-radius: 50% 50% 0 0;
+  border-bottom: none;
+}
+.steth-chest {
+  position: absolute;
+  bottom: -8px; left: 50%;
+  transform: translateX(-50%);
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #888;
+  border: 2px solid #555;
+}
+
+.nurse-legs {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+.nurse-leg {
+  width: 16px; height: 30px;
+  background: linear-gradient(180deg, #fff5f5, #f0e0d0);
+  border-radius: 4px 4px 6px 6px;
+  border: 1.5px solid #e0c8b0;
+}
+.nurse-leg.left  { animation: legWalkL 0.5s ease-in-out infinite; }
+.nurse-leg.right { animation: legWalkR 0.5s ease-in-out infinite; }
+@keyframes legWalkL { 0%,100%{transform:rotate(12deg);} 50%{transform:rotate(-12deg);} }
+@keyframes legWalkR { 0%,100%{transform:rotate(-12deg);} 50%{transform:rotate(12deg);} }
+
+/* Nurse hearts */
+.nurse-hearts { position: absolute; top: -20px; right: -20px; }
+.f-heart {
+  position: absolute;
+  font-size: 1rem;
+  animation: floatHeart 2s ease-in-out infinite;
+  opacity: 0;
+}
+.f-heart.h1 { top: 0;   left: 0;  animation-delay: 0s; }
+.f-heart.h2 { top: 20px; left: 15px; animation-delay: 0.6s; }
+.f-heart.h3 { top: 10px; left: 30px; animation-delay: 1.2s; }
+@keyframes floatHeart {
+  0%  { opacity: 0; transform: translateY(0) scale(0.5); }
+  30% { opacity: 1; }
+  100%{ opacity: 0; transform: translateY(-40px) scale(1.2); }
+}
+
+/* ---- STRETCHER ---- */
+.stretcher {
+  position: absolute;
+  bottom: 92px;
+  left: -200px;
+  z-index: 7;
+}
+.stretcher-frame {
+  position: relative;
+  width: 110px; height: 56px;
+  background: #f0f4f8;
+  border-radius: 8px 8px 2px 2px;
+  border: 2px solid #c0ccd8;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+}
+.stretcher-legs {
+  position: absolute;
+  bottom: -20px;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: space-around;
+}
+.str-leg {
+  width: 6px; height: 22px;
+  background: #aab8c8;
+  border-radius: 2px;
+}
+.str-wheel {
+  position: absolute;
+  bottom: -32px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #888;
+  border: 2px solid #666;
+}
+.str-wheel.w1 { left: 10px; }
+.str-wheel.w2 { right: 10px; }
+
+/* Patient */
+.patient { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.patient-body { position: relative; width: 100%; }
+.patient-blanket {
+  height: 36px;
+  background: linear-gradient(135deg, var(--pink-pale) 0%, var(--lavender-lt) 100%);
+  border-radius: 6px 6px 2px 2px;
+  border: 2px solid var(--pink-light);
+  margin: 0 4px;
+}
+.patient-head {
+  position: absolute;
+  top: -24px; right: 8px;
+  width: 36px; height: 36px;
+}
+.patient-hair {
+  position: absolute;
+  inset: 0;
+  background: #8060a0;
+  border-radius: 50%;
+  clip-path: ellipse(50% 55% at 50% 40%);
+}
+.patient-face {
+  position: absolute;
+  top: 6px; left: 3px; right: 3px; bottom: 2px;
+  background: #ffddb4;
+  border-radius: 50%;
+}
+.patient-eyes {
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 4px 0;
+}
+.p-eye {
+  width: 8px; height: 9px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.p-eye .pupil { width: 5px; height: 5px; background: #3a2010; border-radius: 50%; }
+.p-smile {
+  position: absolute;
+  bottom: 5px; left: 50%;
+  transform: translateX(-50%);
+  width: 12px; height: 5px;
+  border-bottom: 2px solid #c86040;
+  border-radius: 0 0 50% 50%;
+}
+.p-blush {
+  position: absolute;
+  bottom: 8px;
+  width: 7px; height: 4px;
+  background: rgba(255,120,120,0.45);
+  border-radius: 50%;
+}
+.p-blush.l { left: 2px; }
+.p-blush.r { right: 2px; }
+
+/* Medical symbols */
+.med-symbols { position: absolute; top: 10%; left: 30%; z-index: 15; opacity: 0; }
+.med-sym {
+  position: absolute;
+  font-size: 1.3rem;
+  animation: medFloat 1.5s ease-out forwards;
+}
+.sym1 { top: 0;   left: 0;  animation-delay: 0s; }
+.sym2 { top: 30px; left: 40px; animation-delay: 0.2s; }
+.sym3 { top: -20px; left: 70px; animation-delay: 0.4s; }
+.sym4 { top: 20px;  left: 110px; animation-delay: 0.6s; }
+.sym5 { top: -10px; left: 50px;  animation-delay: 0.8s; }
+
+@keyframes medFloat {
+  0%  { opacity: 0; transform: translateY(10px) scale(0.5); }
+  40% { opacity: 1; transform: translateY(-20px) scale(1.2); }
+  100%{ opacity: 0; transform: translateY(-50px) scale(0.8); }
+}
+
+/* Scene 2 text bubble */
+.scene2-text {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+.text-bubble {
+  background: rgba(255,255,255,0.92);
+  border-radius: 20px;
+  padding: 14px 24px;
+  box-shadow: 0 4px 20px var(--shadow);
+  border: 2px solid var(--pink-light);
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  font-weight: 600;
+  color: var(--text-dark);
+  animation: bubblePop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.text-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -14px; left: 50%;
+  transform: translateX(-50%);
+  border: 7px solid transparent;
+  border-top-color: rgba(255,255,255,0.92);
+}
+@keyframes bubblePop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* =====================================================
+   SCENE 3 ELEMENTS
+   ===================================================== */
+.scene3-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 10;
+  padding: 20px;
+}
+
+/* Nurse S3 */
+.nurse-s3 {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  animation: nurseFloat 2s ease-in-out infinite;
+}
+@keyframes nurseFloat {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+.nurse-body-s3 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ns3-uniform {
+  position: relative;
+  width: 64px; height: 72px;
+  background: linear-gradient(180deg, #f8f0ff 0%, #e0d0ff 100%);
+  border-radius: 14px 14px 6px 6px;
+  border: 2.5px solid var(--lavender);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ns3-pocket {
+  position: absolute;
+  bottom: 12px; left: 8px;
+  width: 22px; height: 18px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 4px;
+  border: 1.5px solid var(--lavender);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ns3-arm {
+  position: absolute;
+  width: 14px; height: 50px;
+  background: linear-gradient(180deg, #f8f0ff, #e0d0ff);
+  border-radius: 7px;
+  border: 1.5px solid var(--lavender);
+  top: 8px;
+}
+.ns3-arm.left  { left: -15px; transform: rotate(10deg); transform-origin: top center; }
+.ns3-arm.right { right: -15px; transform: rotate(-10deg); transform-origin: top center; }
+.ns3-arm.wave  { animation: waveArm 1s ease-in-out infinite; }
+@keyframes waveArm {
+  0%,100% { transform: rotate(-30deg); }
+  50% { transform: rotate(10deg); }
+}
+.ns3-legs { display: flex; gap: 6px; margin-top: 2px; }
+.ns3-leg {
+  width: 20px; height: 38px;
+  background: linear-gradient(180deg, #fff5f5, #f0e0d0);
+  border-radius: 6px 6px 8px 8px;
+  border: 1.5px solid #e0c8b0;
+}
+
+.nurse-head-s3 {
+  position: relative;
+  width: 64px; height: 68px;
+  margin-bottom: -4px;
+  z-index: 2;
+}
+.ns3-hair {
+  position: absolute;
+  inset: 0;
+  background: #c87040;
+  border-radius: 50%;
+  clip-path: ellipse(50% 55% at 50% 45%);
+}
+.nurse-face-s3 {
+  position: absolute;
+  top: 10px; left: 5px; right: 5px; bottom: 4px;
+  background: #ffddb4;
+  border-radius: 46% 46% 44% 44% / 50% 50% 44% 44%;
+}
+.ns3-eyes {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 8px 0;
+}
+.ns3-eye {
+  width: 13px; height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c8a060;
+}
+.ns3-eye .pupil { width: 9px; height: 9px; background: #3a2010; border-radius: 50%; }
+.ns3-blush {
+  position: absolute;
+  bottom: 12px;
+  width: 12px; height: 7px;
+  background: rgba(255,120,120,0.5);
+  border-radius: 50%;
+}
+.ns3-blush.l { left: 6px; }
+.ns3-blush.r { right: 6px; }
+.ns3-smile {
+  position: absolute;
+  bottom: 8px; left: 50%;
+  transform: translateX(-50%);
+  width: 24px; height: 12px;
+  border-bottom: 3px solid #c86040;
+  border-radius: 0 0 50% 50%;
+}
+.nurse-cap-s3 {
+  position: absolute;
+  top: -8px; left: 8px; right: 8px;
+  height: 28px;
+  background: white;
+  border-radius: 10px 10px 2px 2px;
+  border: 2px solid var(--pink-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.s3-hearts {
+  position: absolute;
+  top: -10px; right: -20px;
+  width: 60px;
+}
+.sh {
+  position: absolute;
+  font-size: 1.2rem;
+  animation: floatHeart 2s ease-in-out infinite;
+  opacity: 0;
+}
+.sh.h1 { top: 0; left: 0; animation-delay: 0s; }
+.sh.h2 { top: 20px; left: 20px; animation-delay: 0.5s; }
+.sh.h3 { top: 5px; left: 40px; animation-delay: 1s; }
+.sh.h4 { top: 30px; left: 5px; animation-delay: 1.5s; }
+
+/* Sparkles */
+.sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.sparkle {
+  position: absolute;
+  font-size: 1.5rem;
+  color: var(--yellow);
+  animation: sparkleAnim 2s ease-in-out infinite;
+  opacity: 0;
+}
+.sp1 { top: 15%; left: 8%; animation-delay: 0s; }
+.sp2 { top: 25%; left: 85%; animation-delay: 0.4s; }
+.sp3 { top: 60%; left: 5%; animation-delay: 0.8s; }
+.sp4 { top: 10%; left: 50%; animation-delay: 1.2s; }
+.sp5 { top: 70%; left: 90%; animation-delay: 1.6s; }
+@keyframes sparkleAnim {
+  0%,100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.3) rotate(180deg); }
+}
+
+/* Scene 3 text */
+.s3-wait-text {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.6s ease;
+}
+.s3-wait-text.show { opacity: 1; transform: translateY(0); }
+.s3-wait-text h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--white);
+  text-shadow: 0 2px 20px rgba(180,100,255,0.5);
+  letter-spacing: 1px;
+}
+.s3-special-text {
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.6s ease 0.4s;
+}
+.s3-special-text.show { opacity: 1; transform: scale(1); }
+.s3-special-text p {
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.2);
+}
+
+/* BIG SURPRISE BUTTON */
+.big-btn-wrap {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease 0.8s;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.big-btn-wrap.show { opacity: 1; transform: translateY(0); }
+
+.big-surprise-btn {
+  position: relative;
+  padding: 18px 44px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.2rem, 4vw, 1.7rem);
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, var(--pink) 0%, var(--soft-purple) 100%);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(255,100,160,0.4), 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.15s, box-shadow 0.15s;
+  letter-spacing: 1px;
+  overflow: visible;
+  animation: btnBounce 2s ease-in-out infinite;
+}
+.big-surprise-btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 12px 40px rgba(255,100,160,0.55), 0 4px 12px rgba(0,0,0,0.15);
+}
+.big-surprise-btn:active {
+  transform: scale(0.94);
+  box-shadow: 0 4px 16px rgba(255,100,160,0.3);
+}
+.btn-heart {
+  display: inline-block;
+  margin-left: 8px;
+  animation: heartBeat 1s ease-in-out infinite;
+}
+@keyframes heartBeat {
+  0%,100% { transform: scale(1); }
+  25% { transform: scale(1.3); }
+  50% { transform: scale(1.1); }
+  75% { transform: scale(1.25); }
+}
+
+/* Pulse rings */
+.btn-pulse-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 54px;
+  border: 3px solid rgba(255,140,180,0.5);
+  animation: pulsRing 2s ease-out infinite;
+}
+.btn-pulse-ring.ring2 {
+  animation: pulsRing 2s ease-out 0.5s infinite;
+  border-color: rgba(200,160,255,0.4);
+}
+@keyframes pulsRing {
+  0%  { transform: scale(1); opacity: 0.8; }
+  100%{ transform: scale(1.6); opacity: 0; }
+}
+@keyframes btnBounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.btn-hint {
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  color: rgba(255,255,255,0.8);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* =====================================================
+   SCENE 4 ELEMENTS
+   ===================================================== */
+
+/* Fireworks canvas */
+#fireworksCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Confetti */
+#confettiContainer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  0%  { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100%{ transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* BOOM overlay */
+.boom-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+}
+.boom-overlay.active { animation: boomAnim 1s ease forwards; }
+@keyframes boomAnim {
+  0%  { opacity: 0; }
+  20% { opacity: 1; }
+  60% { opacity: 1; transform: scale(1.1); }
+  100%{ opacity: 0; transform: scale(1.5); }
+}
+.boom-text {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 40px #ffcc00, 0 0 80px #ff6600, 0 2px 6px rgba(0,0,0,0.4);
+  animation: boomScale 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  transform: scale(0);
+}
+@keyframes boomScale {
+  0%  { transform: scale(0); }
+  100%{ transform: scale(1); }
+}
+
+/* Birthday content */
+.birthday-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 16px 40px;
+  gap: 20px;
+  z-index: 5;
+  opacity: 0;
+  animation: bdContentFade 1s ease 1.4s both;
+}
+@keyframes bdContentFade { from{opacity:0;} to{opacity:1;} }
+
+/* BD sparkles */
+.bd-sparkles { position: absolute; inset: 0; pointer-events: none; }
+.bd-sp {
+  position: absolute;
+  font-size: 1.8rem;
+  animation: bdSparkle 2.5s ease-in-out infinite;
+}
+.bd-sp.s1 { top: 5%;  left: 2%;  animation-delay: 0s; }
+.bd-sp.s2 { top: 10%; right: 3%; animation-delay: 0.5s; }
+.bd-sp.s3 { top: 25%; left: 1%; animation-delay: 1s; }
+.bd-sp.s4 { top: 20%; right: 2%; animation-delay: 1.5s; }
+.bd-sp.s5 { top: 45%; left: 2%; animation-delay: 0.8s; }
+.bd-sp.s6 { top: 40%; right: 1%; animation-delay: 1.3s; }
+@keyframes bdSparkle {
+  0%,100%{ opacity: 0.3; transform: scale(0.7) rotate(0deg); }
+  50%{ opacity: 1; transform: scale(1.3) rotate(30deg); }
+}
+
+/* Birthday header */
+.bd-header { text-align: center; animation: popIn 0.7s cubic-bezier(0.34,1.56,0.64,1) 1.6s both; }
+@keyframes popIn {
+  from { transform: scale(0.3); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.bd-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2rem, 7vw, 4rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #fff 0%, #ffebf5 40%, #ffe0a0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 12px rgba(255,180,220,0.6));
+  line-height: 1;
+  letter-spacing: 1px;
+}
+.bd-sub {
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  font-weight: 700;
+  color: #ffd4e8;
+  margin-top: 8px;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+}
+
+/* Photo section */
+.photo-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: popIn 0.8s cubic-bezier(0.34,1.56,0.64,1) 2s both;
+}
+
+/* Balloons */
+.balloons { display: flex; gap: 10px; margin-bottom: 6px; }
+.balloon { font-size: 2rem; animation: balloonFloat 2.5s ease-in-out infinite; }
+.balloon.b1 { animation-delay: 0s; }
+.balloon.b2 { animation-delay: 0.3s; }
+.balloon.b3 { animation-delay: 0.6s; }
+@keyframes balloonFloat {
+  0%,100%{ transform: translateY(0) rotate(-3deg); }
+  50%{ transform: translateY(-10px) rotate(3deg); }
+}
+
+/* Photo frame */
+.photo-frame-wrap {
+  position: relative;
+  animation: photoFloat 3s ease-in-out infinite;
+}
+@keyframes photoFloat {
+  0%,100%{ transform: translateY(0) rotate(-1deg); }
+  50%{ transform: translateY(-8px) rotate(1deg); }
+}
+.frame-deco {
+  position: absolute;
+  font-size: 1.4rem;
+  z-index: 2;
+  animation: decoSpin 4s ease-in-out infinite;
+}
+.frame-deco.d1 { top: -14px; left: -14px; animation-delay: 0s; }
+.frame-deco.d2 { top: -14px; right: -14px; animation-delay: 0.5s; }
+.frame-deco.d3 { bottom: -14px; left: -14px; animation-delay: 1s; }
+.frame-deco.d4 { bottom: -14px; right: -14px; animation-delay: 1.5s; }
+@keyframes decoSpin {
+  0%,100%{ transform: scale(0.9) rotate(0deg); }
+  50%{ transform: scale(1.2) rotate(20deg); }
+}
+.photo-frame {
+  width: clamp(160px, 40vw, 240px);
+  height: clamp(160px, 40vw, 240px);
+  border-radius: 50%;
+  border: 6px solid white;
+  box-shadow: 0 8px 40px rgba(255,150,200,0.5), 0 0 0 4px rgba(255,180,220,0.3);
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, var(--pink-pale), var(--lavender-lt));
+}
+.birthday-photo {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 16px;
+}
+.placeholder-icon { font-size: 3rem; }
+.photo-placeholder p {
+  font-size: 0.75rem;
+  color: var(--text-mid);
+  line-height: 1.4;
+}
+.photo-placeholder code {
+  font-size: 0.65rem;
+  background: rgba(0,0,0,0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ---- BIRTHDAY CAKE ---- */
+.cake-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: popIn 0.8s cubic-bezier(0.34,1.56,0.64,1) 2.4s both;
+}
+.cake-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Candles */
+.candles {
+  display: flex;
+  gap: 12px;
+  margin-bottom: -4px;
+  z-index: 3;
+  position: relative;
+}
+.candle { display: flex; flex-direction: column; align-items: center; }
+.candle-body {
+  width: 10px; height: 36px;
+  border-radius: 3px 3px 2px 2px;
+}
+.c1 .candle-body { background: linear-gradient(180deg, #ff9eb5, #ff6b8b); }
+.c2 .candle-body { background: linear-gradient(180deg, #b5ccff, #7a9bff); }
+.c3 .candle-body { background: linear-gradient(180deg, #b5ffcc, #60d890); }
+
+.flame-wrap {
+  position: relative;
+  width: 16px; height: 24px;
+  margin-bottom: -2px;
+}
+.flame {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 25% 25%;
+  animation: flameDance 0.5s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+.flame.outer {
+  width: 14px; height: 22px;
+  background: radial-gradient(ellipse at 50% 70%, #ff9900 0%, #ff4400 60%, #cc2200 100%);
+  bottom: 0;
+  box-shadow: 0 0 10px 4px rgba(255,150,0,0.4);
+}
+.flame.inner {
+  width: 8px; height: 14px;
+  background: radial-gradient(ellipse at 50% 60%, #fff700 0%, #ffaa00 70%, transparent 100%);
+  bottom: 2px;
+  opacity: 0.9;
+}
+.flame-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,180,0,0.4) 0%, transparent 70%);
+  animation: glowPulse 0.5s ease-in-out infinite alternate;
+}
+@keyframes flameDance {
+  0%  { transform: translateX(-50%) rotate(-4deg) scaleY(1); }
+  100%{ transform: translateX(-50%) rotate(4deg) scaleY(0.9); }
+}
+@keyframes glowPulse {
+  0%  { transform: translate(-50%,-50%) scale(0.8); opacity: 0.6; }
+  100%{ transform: translate(-50%,-50%) scale(1.3); opacity: 1; }
+}
+
+/* Cake tiers */
+.cake-top-tier {
+  position: relative;
+  width: 120px; height: 50px;
+  background: linear-gradient(135deg, #ffb3c6 0%, #ff8fab 100%);
+  border-radius: 10px;
+  border: 2.5px solid #ff6b8b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(255,100,140,0.3);
+}
+.cake-bottom-tier {
+  position: relative;
+  width: 160px; height: 64px;
+  background: linear-gradient(135deg, #c8b6e2 0%, #b08dd4 100%);
+  border-radius: 10px;
+  border: 2.5px solid #9c7cbf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(160,120,220,0.3);
+}
+.cake-plate {
+  width: 190px; height: 16px;
+  background: linear-gradient(180deg, #f8f0e8 0%, #e8d8c0 100%);
+  border-radius: 50%;
+  border: 2px solid #d8c0a0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.frosting-drip {
+  position: absolute;
+  top: -8px; left: 10px; right: 10px;
+  display: flex;
+  justify-content: space-around;
+}
+.drip {
+  width: 10px; height: 18px;
+  border-radius: 0 0 6px 6px;
+  background: rgba(255,255,255,0.75);
+}
+.top-drip .drip { background: rgba(255,255,255,0.8); }
+.bot-drip .drip { background: rgba(255,255,255,0.65); }
+
+.cake-deco-top {
+  display: flex;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+.cake-text-deco {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  letter-spacing: 0.5px;
+}
+.strawberry {
+  position: absolute;
+  font-size: 1.1rem;
+}
+.st1 { top: -4px; right: 10px; }
+.st2 { top: -6px; left: 10px; }
+.st3 { top: -6px; right: 10px; }
+
+.cake-dots {
+  position: absolute;
+  bottom: 8px;
+  display: flex;
+  gap: 8px;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+}
+
+/* Candle buttons */
+.candle-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.wish-btn, .relight-btn {
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+.wish-btn {
+  background: linear-gradient(135deg, var(--pink) 0%, var(--soft-purple) 100%);
+  color: white;
+}
+.relight-btn {
+  background: linear-gradient(135deg, var(--orange) 0%, var(--yellow) 100%);
+  color: var(--text-dark);
+}
+.wish-btn:hover, .relight-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
+.wish-btn:active, .relight-btn:active { transform: scale(0.95); }
+
+.wish-msg {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  font-weight: 600;
+  color: var(--yellow);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  text-align: center;
+}
+.wish-msg.show { opacity: 1; transform: scale(1); }
+
+/* Birthday message card */
+.bd-message {
+  width: 100%;
+  max-width: 540px;
+  animation: popIn 0.8s cubic-bezier(0.34,1.56,0.64,1) 2.8s both;
+}
+.msg-card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+}
+.msg-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  justify-content: center;
+}
+.msg-header h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  font-weight: 700;
+  color: white;
+  text-align: center;
+}
+.msg-body { display: flex; flex-direction: column; gap: 10px; }
+.msg-body p {
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(0.85rem, 2.2vw, 1rem);
+  line-height: 1.65;
+  color: rgba(255,255,255,0.9);
+  text-align: center;
+}
+.msg-body p strong { color: var(--yellow); }
+.msg-special {
+  font-weight: 700 !important;
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem) !important;
+  color: var(--pink-light) !important;
+  font-style: italic;
+}
+.msg-footer {
+  margin-top: 20px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 16px;
+}
+.recipient-name {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  font-weight: 700;
+  color: var(--yellow);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  margin-bottom: 4px;
+}
+.msg-from {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  font-style: italic;
+}
+
+/* Replay button */
+.replay-wrap {
+  display: flex;
+  justify-content: center;
+  animation: popIn 0.8s cubic-bezier(0.34,1.56,0.64,1) 3.2s both;
+  padding-bottom: 20px;
+}
+.replay-btn {
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  font-weight: 700;
+  padding: 12px 30px;
+  border-radius: 50px;
+  border: 2px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.15);
+  color: white;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: all 0.2s;
+}
+.replay-btn:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN — Mobile First
+   ===================================================== */
+@media (max-width: 600px) {
+  .ambulance {
+    transform-origin: bottom left;
+    transform: scale(0.65);
+    bottom: 70px;
+  }
+  .hospital {
+    transform: scale(0.7);
+    transform-origin: bottom right;
+    right: -10px;
+  }
+  .scene1-text { top: 10px; }
+  .s1-title { font-size: 1.3rem; }
+  .scene2-text { bottom: 110px; }
+  .nurse-s3 { transform: translateX(-50%) scale(0.8); }
+  .nurse-s3:hover { transform: translateX(-50%) scale(0.8); }
+  .photo-frame { width: 150px; height: 150px; }
+  .cake-top-tier { width: 100px; height: 42px; }
+  .cake-bottom-tier { width: 136px; height: 54px; }
+  .cake-plate { width: 160px; }
+  .msg-card { padding: 16px; }
+  .hosp-bg-wall { width: 65%; }
+}
+
+@media (max-width: 400px) {
+  .ambulance { transform: scale(0.55); }
+  .hospital { transform: scale(0.6); }
+  .nurse-s3 { transform: translateX(-50%) scale(0.72); }
+  .bd-title { font-size: 1.8rem; }
+}
+
+@media (min-width: 1200px) {
+  .ambulance { bottom: 95px; }
+  .hospital { right: 60px; }
+}
+
+/* =====================================================
+   ADDITIONS v2 — Intro Screen, SVG Nurse, Mobile
+   ===================================================== */
+
+/* ---- INTRO SCREEN (Scene 0) ---- */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px 20px 32px;
+  overflow: hidden;
+}
+
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 20%, #f9d0e8 0%, #e8bfe0 35%, #d4a8f0 65%, #c090e8 100%);
+  z-index: 0;
+}
+
+/* Floating deco items on intro */
+.intro-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.intro-deco span {
+  position: absolute;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  animation: idFloat 3s ease-in-out infinite;
+  opacity: 0.75;
+}
+.id1 { top: 8%;  left: 5%;  animation-delay: 0s; }
+.id2 { top: 12%; right: 8%; animation-delay: 0.4s; }
+.id3 { top: 30%; left: 3%;  animation-delay: 0.8s; }
+.id4 { top: 25%; right: 5%; animation-delay: 1.2s; }
+.id5 { top: 60%; left: 6%;  animation-delay: 0.6s; }
+.id6 { top: 65%; right: 4%; animation-delay: 1s; }
+.id7 { top: 80%; left: 10%; animation-delay: 1.4s; }
+.id8 { top: 78%; right: 9%; animation-delay: 0.2s; }
+@keyframes idFloat {
+  0%,100% { transform: translateY(0) rotate(-5deg) scale(0.95); }
+  50% { transform: translateY(-12px) rotate(5deg) scale(1.1); }
+}
+
+/* SVG nurse on intro */
+.intro-nurse-wrap {
+  position: relative;
+  z-index: 2;
+  animation: introNurseFloat 2.5s ease-in-out infinite;
+}
+@keyframes introNurseFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.intro-nurse-svg {
+  width: clamp(130px, 35vw, 180px);
+  height: auto;
+  filter: drop-shadow(0 8px 24px rgba(180,100,200,0.3));
+}
+/* Waving arm on intro nurse */
+.nurse-wave-arm {
+  animation: introWave 0.8s ease-in-out infinite alternate;
+  transform-origin: 95px 110px;
+}
+@keyframes introWave {
+  from { transform: rotate(-10deg); }
+  to   { transform: rotate(20deg); }
+}
+
+/* Intro text */
+.intro-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.intro-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid rgba(255,255,255,0.6);
+  border-radius: 50px;
+  padding: 5px 16px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: 0.5px;
+}
+.intro-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.6rem, 7vw, 2.6rem);
+  font-weight: 700;
+  color: var(--text-dark);
+  text-shadow: 0 2px 12px rgba(255,180,220,0.5);
+  line-height: 1.2;
+}
+.intro-sub {
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  color: var(--text-mid);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* START button */
+.start-btn {
+  position: relative;
+  z-index: 2;
+  padding: clamp(14px,3vw,20px) clamp(28px,7vw,52px);
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, #ff5fa0 0%, #c850d0 100%);
+  border: none;
+  border-radius: 60px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 32px rgba(200,80,208,0.45), 0 2px 8px rgba(0,0,0,0.12);
+  transition: transform 0.15s, box-shadow 0.15s;
+  overflow: visible;
+  animation: startBtnBounce 2s ease-in-out infinite;
+}
+.start-btn:hover  { transform: scale(1.06); box-shadow: 0 12px 40px rgba(200,80,208,0.6); }
+.start-btn:active { transform: scale(0.94); }
+.start-btn-emoji  { margin-left: 8px; font-size: 1.2em; }
+.start-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 64px;
+  border: 3px solid rgba(255,100,160,0.5);
+  animation: pulsRing 2s ease-out infinite;
+}
+.start-pulse.p2 {
+  animation: pulsRing 2s ease-out 0.6s infinite;
+  border-color: rgba(200,80,210,0.4);
+}
+@keyframes startBtnBounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.intro-note {
+  position: relative;
+  z-index: 2;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-mid);
+  font-style: italic;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* Intro hide animation */
+.intro-screen.hide {
+  animation: introHide 0.6s ease forwards;
+  pointer-events: none;
+}
+@keyframes introHide {
+  0%  { opacity: 1; transform: scale(1); }
+  100%{ opacity: 0; transform: scale(1.08); }
+}
+
+/* ---- BD Name title ---- */
+.bd-name-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.3rem, 5vw, 2.2rem);
+  font-weight: 700;
+  color: var(--yellow);
+  text-shadow: 0 2px 14px rgba(0,0,0,0.3);
+  margin-top: 4px;
+  margin-bottom: 2px;
+  letter-spacing: 0.5px;
+}
+
+/* ---- SVG NURSE — Scene 2 ---- */
+.nurse-char {
+  position: absolute;
+  bottom: 86px;
+  left: -130px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.nurse-svg-s2 {
+  width: clamp(90px, 18vw, 130px);
+  height: auto;
+  filter: drop-shadow(2px 4px 10px rgba(0,0,0,0.15));
+  overflow: visible;
+}
+
+/* Walking legs animation on SVG */
+.nurse-svg-s2 .leg-left  { animation: svgLegL 0.5s ease-in-out infinite; transform-origin: 41px 183px; }
+.nurse-svg-s2 .leg-right { animation: svgLegR 0.5s ease-in-out infinite; transform-origin: 69px 183px; }
+@keyframes svgLegL { 0%,100%{ transform:rotate(14deg); } 50%{ transform:rotate(-14deg); } }
+@keyframes svgLegR { 0%,100%{ transform:rotate(-14deg); } 50%{ transform:rotate(14deg); } }
+
+/* Arms swing */
+.nurse-svg-s2 .arm-left  { animation: svgArmL 0.5s ease-in-out infinite; transform-origin: 22px 100px; }
+.nurse-svg-s2 .arm-right { animation: svgArmR 0.5s ease-in-out infinite; transform-origin: 88px 100px; }
+@keyframes svgArmL { 0%,100%{ transform:rotate(-12deg); } 50%{ transform:rotate(12deg); } }
+@keyframes svgArmR { 0%,100%{ transform:rotate(12deg); } 50%{ transform:rotate(-12deg); } }
+
+/* Blink animation */
+.blink-lid {
+  animation: blinkAnim 4s ease-in-out infinite;
+}
+.left-lid  { animation-delay: 0s; }
+.right-lid { animation-delay: 0.05s; }
+@keyframes blinkAnim {
+  0%, 88%, 92%, 100% { height: 0; }
+  90% { height: 13px; }
+}
+
+/* Stethoscope shows on exam state */
+.nurse-svg-s2 .steth-svg {
+  transition: opacity 0.6s ease;
+}
+.nurse-svg-s2.examining .steth-svg { opacity: 1 !important; }
+.nurse-svg-s2.examining .arm-right { animation: svgArmExamine 1.5s ease-in-out infinite; }
+@keyframes svgArmExamine {
+  0%,100% { transform: rotate(-5deg); }
+  50%     { transform: rotate(8deg); }
+}
+
+/* ---- SVG NURSE — Scene 3 ---- */
+.nurse-s3 {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  animation: nurseFloat 2s ease-in-out infinite;
+}
+.nurse-svg-s3 {
+  width: clamp(110px, 26vw, 165px);
+  height: auto;
+  filter: drop-shadow(0 6px 20px rgba(180,100,220,0.35));
+  overflow: visible;
+}
+/* Waving arm S3 */
+.s3-wave-arm {
+  animation: s3Wave 0.8s ease-in-out infinite alternate;
+  transform-origin: 105px 115px;
+}
+@keyframes s3Wave {
+  from { transform: rotate(-15deg); }
+  to   { transform: rotate(20deg); }
+}
+
+/* ---- MOBILE PORTRAIT OPTIMIZATIONS ---- */
+/* Scene 1 mobile */
+@media (max-width: 480px) {
+  .scene1-text {
+    top: 8px;
+    width: 95%;
+  }
+  .s1-title { font-size: 1.25rem; }
+  .s1-sub, .s1-hint { font-size: 0.8rem; }
+
+  .hospital {
+    transform: scale(0.6);
+    transform-origin: bottom right;
+    right: -8px;
+    bottom: 72px;
+  }
+  .ambulance {
+    bottom: 76px;
+  }
+  .road { height: 50px; bottom: 72px; }
+  .grass-strip { height: 74px; }
+  .tree { display: none; }
+
+  /* Scene 2 mobile */
+  .nurse-svg-s2 { width: 80px; }
+  .stretcher { transform: scale(0.75); transform-origin: bottom left; }
+  .scene2-text { bottom: 100px; }
+  .text-bubble { padding: 10px 16px; font-size: 0.85rem; }
+  .hosp-bg-wall { width: 60%; height: 55%; }
+
+  /* Scene 3 mobile */
+  .nurse-svg-s3 { width: 110px; }
+  .s3-wait-text h2 { font-size: 1.5rem; }
+  .s3-special-text p { font-size: 0.95rem; }
+  .big-surprise-btn { padding: 15px 32px; font-size: 1.15rem; }
+
+  /* Scene 4 mobile */
+  .bd-title { font-size: 1.9rem; }
+  .bd-name-title { font-size: 1.3rem; }
+  .bd-sub { font-size: 0.9rem; }
+  .photo-frame { width: 150px; height: 150px; }
+  .balloons .balloon { font-size: 1.5rem; }
+  .cake-top-tier { width: 100px; height: 42px; }
+  .cake-bottom-tier { width: 136px; height: 54px; }
+  .cake-plate { width: 158px; }
+  .msg-card { padding: 14px 12px; }
+  .msg-body p { font-size: 0.82rem; }
+  .birthday-content { gap: 14px; padding: 14px 12px 36px; }
+
+  /* Intro screen mobile */
+  .intro-nurse-svg { width: 120px; }
+  .intro-title { font-size: 1.5rem; }
+  .start-btn { font-size: 1rem; padding: 13px 28px; }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .hospital { transform: scale(0.5); right: -16px; }
+  .ambulance { transform: scale(0.5); }
+  .nurse-svg-s2 { width: 68px; }
+  .nurse-svg-s3 { width: 95px; }
+  .photo-frame { width: 130px; height: 130px; }
+  .bd-title { font-size: 1.6rem; }
+}
+
+/* Portrait orientation specifics */
+@media (max-height: 700px) and (max-width: 480px) {
+  .birthday-content { gap: 10px; padding-top: 10px; }
+  .photo-frame { width: 120px; height: 120px; }
+  .bd-header { margin-bottom: -4px; }
+  .balloons { display: none; }
+  .cake-section { gap: 8px; }
+}
+
+/* Safe area insets for iPhone notch */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+  .skip-btn {
+    bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .start-btn {
+    margin-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+}
+
+/* ---- Audio siren visual pulse (synced with sound) ---- */
+.siren-active .siren-light.red  { animation: sirenRed  0.5s steps(1) infinite; }
+.siren-active .siren-light.blue { animation: sirenBlue 0.5s steps(1) 0.25s infinite; }
+
+/* Volume/mute floating control */
+.volume-ctrl {
+  position: fixed;
+  bottom: 20px;
+  right: 16px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.vol-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255,255,255,0.88);
+  border-radius: 20px;
+  padding: 8px;
+  box-shadow: 0 4px 16px var(--shadow);
+  border: 2px solid var(--pink-light);
+  gap: 6px;
+  transition: opacity 0.3s;
+}
+.vol-slider-wrap.hidden { opacity: 0; pointer-events: none; }
+.vol-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--pink);
+  font-family: 'Quicksand', sans-serif;
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+  letter-spacing: 1px;
+}
+input[type=range].vol-range {
+  -webkit-appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 6px;
+  height: 60px;
+  border-radius: 3px;
+  background: var(--pink-light);
+  outline: none;
+  cursor: pointer;
+}
+input[type=range].vol-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Music button — always visible after intro */
+.music-btn { display: flex !important; }
+
+/* ---- Nurse walking stop (exam pose) ---- */
+.nurse-svg-s2.stopped .leg-left,
+.nurse-svg-s2.stopped .leg-right,
+.nurse-svg-s2.stopped .arm-left,
+.nurse-svg-s2.stopped .arm-right { animation: none; }
